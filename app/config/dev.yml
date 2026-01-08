@@ -1,0 +1,32 @@
+kafka:
+  bootstrap_servers: "localhost:9092"
+  source_topic: "rh-79.PUB.DCS_PRODUCT"
+  group_id: "lumino-router"
+
+sinks:
+  postgres:
+    enabled: true
+    host: "localhost"
+    port: 5432
+    db: "rh_cdc_captures"
+    user: "rbmsoft"
+    password: ""
+  singlestore:
+    enabled: false
+
+gx:
+  enabled: true
+  suite_name: "lumino_asset_suite"
+  workspace_id: "a5da9fae-3721-4c4d-9d2e-1e3b6e6b1d8c"
+  organization_id: "c3a8de3a-ec9e-4cd3-aea7-298b270503f1"
+  token: "rbm-hyc-2024-validation"
+  notify:
+    email: false
+    slack: false
+
+logging:
+  level: "INFO"
+  file: "logs/lumino.log"
+
+kafka_connect:
+  url: "http://localhost:8083"
